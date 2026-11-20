@@ -83,3 +83,10 @@ run = train(X, y, depth=3, N=1000, T=10, dt=0.1, eta=1.0, gamma=1.0, tau=1.0, c=
             scheme='explicit', seed=0, save_every=10)
 Phi3 = empirical_kernel(run['phi'][2])
 ```
+
+## plot_style.py
+
+Estilo común de las figuras de la tesis (matplotlib, sin pantalla): tamaños de
+letra y de líneas, el mapa de colores `coolwarm` de los kernels y los márgenes de
+los paneles. `curve_axes` arma los ejes de un panel de curvas con esos márgenes, y
+`save` guarda cada figura en png y en pdf con el mismo nombre.
