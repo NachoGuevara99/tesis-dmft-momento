@@ -1,24 +1,25 @@
-# Learning dynamics in deep neural networks with momentum
+# Dinámica de aprendizaje en redes neuronales profundas con momento
 
-Code to reproduce the results of the Licenciatura thesis *Dinámica de Aprendizaje
-en Redes Neuronales Profundas* (Instituto Balseiro). The thesis extends the
-dynamical mean field theory (DMFT) of Bordelon and Pehlevan for wide neural
-networks to gradient flow with momentum, including a random initial momentum,
-and compares it with simulated networks.
+Código para reproducir los resultados de la tesis de Licenciatura *Dinámica de
+Aprendizaje en Redes Neuronales Profundas* (Instituto Balseiro). La tesis extiende
+la teoría de campo medio dinámica (DMFT) de Bordelon y Pehlevan para redes anchas
+al flujo de gradiente con momento, incluyendo un momento inicial aleatorio, y la
+compara con redes simuladas.
 
-The repository contains code only. Datasets and results are not included; every
-result in the thesis can be regenerated with the scripts below.
+El repositorio contiene solo código. No incluye los conjuntos de datos ni los
+resultados: todos los resultados de la tesis se pueden regenerar con los scripts
+de abajo.
 
-## Datasets
+## Conjuntos de datos
 
-Two public image datasets are used. Neither is distributed with this code.
+Se usan dos conjuntos públicos de imágenes. Ninguno se distribuye con este código.
 
-| Dataset | Files used | Source |
+| Conjunto | Archivos que se usan | Fuente |
 |---|---|---|
-| MNIST | training set (`train-images-idx3-ubyte`, `train-labels-idx1-ubyte`, 60000 images of 28x28 pixels) and test set (`t10k-images-idx3-ubyte`, `t10k-labels-idx1-ubyte`, 10000 images) | http://yann.lecun.com/exdb/mnist/ (also available through `torchvision.datasets.MNIST`) |
-| CIFAR-10 | `data_batch_1` of the Python version (10000 images of 32x32x3 pixels) | https://www.cs.toronto.edu/~kriz/cifar.html |
+| MNIST | entrenamiento (`train-images-idx3-ubyte`, `train-labels-idx1-ubyte`, 60000 imágenes de 28x28 píxeles) y prueba (`t10k-images-idx3-ubyte`, `t10k-labels-idx1-ubyte`, 10000 imágenes) | http://yann.lecun.com/exdb/mnist/ (también con `torchvision.datasets.MNIST`) |
+| CIFAR-10 | `data_batch_1` de la versión Python (10000 imágenes de 32x32x3 píxeles) | https://www.cs.toronto.edu/~kriz/cifar.html |
 
-Place the uncompressed files as
+Los archivos, descomprimidos, van en
 
 ```
 data/mnist/train-images-idx3-ubyte
@@ -28,36 +29,36 @@ data/mnist/t10k-labels-idx1-ubyte
 data/cifar10/data_batch_1
 ```
 
-The MNIST test set is only needed for the phase diagrams of Chapter 5.
+El conjunto de prueba de MNIST solo hace falta para los diagramas de fase del
+Capítulo 5.
 
-How the images are selected and preprocessed (number of samples, classes,
-grayscale conversion, labels) is described in `common/README.md` and in
-Appendix B of the thesis.
+Cómo se eligen y preprocesan las imágenes (cantidad, clases, conversión a escala de
+grises, etiquetas) está descripto en `common/README.md` y en el Apéndice B de la
+tesis.
 
-## Environments
+## Entornos
 
-| Environment | Used for | File |
+| Entorno | Para qué se usa | Archivo |
 |---|---|---|
-| JAX | DMFT solver, network simulations, short-time analysis | `environments/jax.yml` |
-| PyTorch | phase diagrams (mini-batch SGD with momentum) | `environments/pytorch.yml` |
+| JAX | solver de la DMFT, simulación de redes, tiempos cortos | `environments/jax.yml` |
+| PyTorch | diagramas de fase (SGD con momento por lotes) | `environments/pytorch.yml` |
 
-## Layout
+## Organización
 
-| Folder | Contents | Thesis |
+| Carpeta | Contenido | Tesis |
 |---|---|---|
-| `common/` | data loading, activations, network simulation, run logging | all chapters |
-| `dmft/` | DMFT solver with momentum and the closed linear case | Ch. 3, 4 |
-| `chapter4_dmft_vs_networks/` | DMFT against simulated networks | Ch. 4, App. C |
-| `chapter5_phase_diagrams/` | phase diagrams and lazy-regime alignment | Ch. 5, App. D |
-| `chapter7_short_times/` | short-time expansion against networks | Ch. 7, App. E |
-| `cluster/` | SLURM scripts used for the large sweeps (optional) | |
+| `common/` | datos, activaciones, simulación de redes | todos los capítulos |
+| `dmft/` | solver de la DMFT con momento y caso lineal cerrado | Caps. 3 y 4 |
+| `chapter4_dmft_vs_networks/` | DMFT frente a redes simuladas | Cap. 4, Ap. C |
+| `chapter5_phase_diagrams/` | diagramas de fase y alineamiento en el régimen perezoso | Cap. 5, Ap. D |
+| `chapter7_short_times/` | desarrollo a tiempos cortos frente a redes | Cap. 7, Ap. E |
+| `cluster/` | scripts de SLURM de los barridos grandes (opcionales) | |
 
-Each folder has a `README.md` with one recipe per script: what it does, what it
-reads, what it writes, the exact command and which figure of the thesis it
-produces.
+Cada carpeta tiene un `README.md` con una receta por script: qué hace, qué lee, qué
+escribe, el comando exacto y qué figura de la tesis produce.
 
-## Figures
+## Figuras
 
-| Thesis figure | Command |
+| Figura de la tesis | Comando |
 |---|---|
-| (filled in chapter by chapter) | |
+| (se completa capítulo por capítulo) | |

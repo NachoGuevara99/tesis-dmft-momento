@@ -1,42 +1,42 @@
 # chapter5_phase_diagrams
 
-Phase diagrams in the plane `(gamma, eta)` and the alignment with the task
-(Chapter 5 and Appendix D). Networks in PyTorch, trained on full MNIST with
-mini-batch SGD with momentum. Needs a GPU for the sizes of the thesis.
+Diagramas de fase en el plano `(gamma, eta)` y alineamiento con la tarea (Cap. 5 y
+Ap. D). Redes en PyTorch, entrenadas sobre MNIST completo con SGD con momento por
+lotes. Para los tamaños de la tesis hace falta una GPU.
 
 ## model.py
 
-The network and the measurements:
+La red y las mediciones:
 
-- `MLP`: hidden layers `W x / sqrt(fan_in)` and readout `W x / N`, all weights
-  `N(0, 1)`, output divided by `gamma` (the same parametrization as
+- `MLP`: capas ocultas `W x / sqrt(fan_in)` y lectura `W x / N`, todos los pesos
+  `N(0, 1)`, salida dividida por `gamma` (la misma parametrización que
   `common.network`).
-- `CenteredModel`: trains on `f(theta) - f(theta(0))`.
-- `cka_task`: CKA between the kernel of the last hidden layer and the task kernel
-  `Y = y y^T` (one-hot labels).
-- `index_stream`: the indices of all mini-batches, concatenated random
-  permutations of the training set.
+- `CenteredModel`: entrena sobre `f(theta) - f(theta(0))`.
+- `cka_task`: CKA entre el kernel de la última capa oculta y el kernel de la tarea
+  `Y = y y^T` (etiquetas one-hot).
+- `index_stream`: los índices de todos los lotes, permutaciones al azar del conjunto
+  de entrenamiento concatenadas.
 
 ## phase_diagram.py
 
-Trains every point of a grid of `eta` and `gamma` and records the test accuracy,
-the test loss and the CKA.
+Entrena todos los puntos de una grilla de `eta` y `gamma` y registra la accuracy de
+prueba, la pérdida de prueba y el CKA.
 
-1. Load full MNIST (`common.data.load_mnist`); the probe set for the CKA is the
-   first `probe_size` test images.
-2. For each `(eta, gamma)`, `train_point` initializes the network with seed
-   `seed` (float64 when `gamma < 0.01`), draws the initial momenta `N(0, c)` and
-   runs `T_steps` steps of
-   `P <- P + dt (-P - eta N grad L)/tau`, `W <- W + dt (P_old + P_new)/2`
-   (`midpoint`; also `explicit` and `semi_implicit`, and plain SGD for `tau = 0`),
-   with `L` the mean squared error on a batch of `batch_size` images. At
-   log-spaced steps it evaluates accuracy, loss and CKA. A point whose loss is
-   not finite is marked as diverged.
-3. The rows of `eta` are independent, so the grid can be split in `n_chunks`
-   jobs with `--chunk`.
+1. Carga MNIST completo (`common.data.load_mnist`); el conjunto de sonda para el CKA
+   son las primeras `probe_size` imágenes de prueba.
+2. Para cada `(eta, gamma)`, `train_point` inicializa la red con la semilla `seed`
+   (en float64 si `gamma < 0.01`), sortea los momentos iniciales `N(0, c)` y corre
+   `T_steps` pasos de
+   `P <- P + dt (-P - eta N grad L)/tau`, `W <- W + dt (P_viejo + P_nuevo)/2`
+   (`midpoint`; también `explicit` y `semi_implicit`, y SGD sin momento con
+   `tau = 0`), con `L` el error cuadrático medio sobre un lote de `batch_size`
+   imágenes. En pasos espaciados logarítmicamente evalúa accuracy, pérdida y CKA. Un
+   punto cuya pérdida deja de ser finita se marca como divergente.
+3. Las filas de `eta` son independientes, así que la grilla se puede partir en
+   `n_chunks` trabajos con `--chunk`.
 
-Writes `results_<label>.npz` (final accuracy, CKA and loss on the grid, and their
-trajectories), `table_<label>.txt` and `parameters_<label>.json`.
+Escribe `results_<etiqueta>.npz` (accuracy, CKA y pérdida finales en la grilla, y
+sus trayectorias), `table_<etiqueta>.txt` y `parameters_<etiqueta>.json`.
 
 ```bash
 python chapter5_phase_diagrams/phase_diagram.py --N 64 --nonlin tanh --c 0 --tau 1 --dt 0.1 \
