@@ -1,0 +1,18 @@
+# datasets and results are never committed
+data/mnist/
+data/cifar10/
+results/
+*.npz
+*.npy
+*.pt
+*.png
+*.pdf
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# cluster logs
+slurm-*.out
+slurm-*.err
