@@ -64,6 +64,31 @@ and solves the resulting linear system for the Jacobians by fixed-point
 iteration, in batches of samples. The Jacobians are discrete, so `A` and `B`
 already include the factor `dt`.
 
+## linear.py
+
+Closed DMFT of a deep linear network, `phi(h) = h` (Section 3.7 of the thesis).
+The fields are linear in the Gaussian fields, so the order parameters follow
+without sampling:
+
+1. Start from `H^l = K^x`, `G^l = 1` (exact at initialization) and `A = B = 0`.
+2. Integrate the output equation with the current kernels.
+3. For each layer, write the operators `C = Op_h` and `D = Op_z` of
+   `fields.operators` as `(n n_t, n n_t)` matrices and compute
+   `A^l = (I - CD)^{-1} C`, `B^{l-1} = (I - DC)^{-1} D` and the kernels `H^l`, `G^l`
+   (`linear_layer`); the inverses are obtained by solving linear systems.
+4. Mix with the previous iteration and repeat until the relative change of the
+   kernels is below `tol`.
+
+```python
+from common.data import build_problem
+from dmft.linear import solve_dmft_linear
+X, y, Kx = build_problem('cifar10', n=10)
+res = solve_dmft_linear(Kx, y, depth=3, T=10, dt=0.02, eta=1.0, gamma=1.0, tau=1.0, c=1.0,
+                        num_iter=500, alpha=0.3, tol=1e-8)
+```
+
+The result has the same keys as `solve_dmft`, with `res['Phi'][l] = H^l`.
+
 ## output.py
 
 `solve_residual` integrates the output equation, with the NTK term acting on the
