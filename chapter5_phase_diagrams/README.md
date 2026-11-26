@@ -43,3 +43,30 @@ python chapter5_phase_diagrams/phase_diagram.py --N 64 --nonlin tanh --c 0 --tau
     --eta_exp -10 10 41 --gamma_exp -5 5 21 --T_steps 5000 --chunk 0 --n_chunks 3 \
     --out results/diagrams/tau1_c0/N64
 ```
+
+## lazy_line.py
+
+Barrido en el momento inicial `c` sobre la recta `eta = gamma^2` (Sec. 5.3), con la
+misma red, el mismo integrador y las mismas mediciones que los diagramas.
+
+1. Arma los puntos `(gamma, eta = gamma^2, c)`, con `c = 0` más una grilla
+   logarítmica (`--c_exp desde hasta cantidad`), y los reparte salteados entre
+   `n_chunks` trabajos (`--chunk`), para que todos tarden parecido.
+2. Entrena cada punto con `phase_diagram.train_point`.
+3. Guarda los resultados después de cada punto.
+
+Escribe `results_<etiqueta>.npz` (accuracy, CKA, pérdida de prueba y del lote en
+los pasos medidos, y los valores finales de todos los puntos),
+`table_<etiqueta>.txt` y `parameters_<etiqueta>.json`.
+
+Las corridas de la tesis, con `gamma = 1e-3`, `tau = 1`, `dt = 0.1` y `10^7` pasos
+(del orden de 3 horas por punto en una GPU H100):
+
+```bash
+for N in 64 1024; do
+  for k in 0 1 2 3 4 5 6; do
+    python chapter5_phase_diagrams/lazy_line.py --N $N --gammas 1e-3 --c_exp -4 1 6 --tau 1 \
+        --dt 0.1 --T_steps 10000000 --chunk $k --n_chunks 7 --out results/lazy_line/N$N
+  done
+done
+```
