@@ -53,3 +53,25 @@ Figura 4.8 (redes lineales): `--activation linear --dt_max 0.02 --kernel_stride 
 
 Una corrida con DMFT de la tesis (1000 muestras, 50 iteraciones, `n_t = 100`)
 tarda del orden de una hora y media en una GPU H100; las redes, unos minutos.
+
+## linear.py
+
+Sistema cerrado de la DMFT para redes lineales profundas (Sec. 3.7), sin muestrear,
+para las corridas lineales de `compare.py`.
+
+1. Lee `K^x` e `y` de `problem.npz` y `gamma`, `eta`, `T`, la profundidad, `dt` y
+   los casos `(tau, c)` de `parameters.json` de la corrida de redes.
+2. Para cada caso resuelve el sistema con `dmft.linear.solve_dmft_linear`, con
+   mezcla `alpha = 0.3`, hasta que el cambio relativo de los kernels sea menor que
+   `1e-8` (como máximo 500 iteraciones).
+3. Compara la pérdida con la de las redes del ancho más grande, promediadas sobre
+   semillas.
+
+Escribe en `<corrida>/closed/` el archivo `closed.npz` (pérdida, residuo, historia
+de la convergencia y los kernels `H`, `G`, `A`, `B`, uno de cada `--kernel_stride`
+tiempos), `table.txt` y `parameters.json`. Si algún caso no converge, termina con
+código de salida 2.
+
+```bash
+python chapter4_dmft_vs_networks/linear.py --runs results/dmft_vs_networks/linear/tau*_c*
+```
