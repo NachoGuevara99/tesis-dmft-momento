@@ -59,6 +59,32 @@ escribe, el comando exacto y qué figura de la tesis produce.
 
 ## Figuras
 
-| Figura de la tesis | Comando |
-|---|---|
-| (se completa capítulo por capítulo) | |
+Cada figura sale de dos pasos, las corridas (en GPU) y el script de figuras (en
+cualquier máquina). Los comandos completos, con los parámetros de cada corrida de
+la tesis, están en el README de cada carpeta; la tabla indica dónde.
+
+| Figura de la tesis | Corridas | Figura |
+|---|---|---|
+| 1.1, 1.2 | esquemas, no salen del código | |
+| 4.1 a 4.3 | `chapter4_dmft_vs_networks/compare.py`, CIFAR-10, `gamma = 1` | `chapter4_dmft_vs_networks/figures.py figure1` |
+| 4.4 | `compare.py`, `gamma = 1` y `gamma = 0.001` | `figures.py tau` |
+| 4.5 | `compare.py`, `gamma = 1` | `figures.py momentum` |
+| 4.6 | `compare.py`, `gamma = 0.001`, redes de `N = 24000` y DMFT | `figures.py lazy` |
+| 4.7 | `compare.py`, `gamma = 0.001`, `tau = 1`, `c = 1`, varios `N` | `figures.py kick` |
+| 4.8 | `compare.py --activation linear` y `linear.py` | `figures.py linear` |
+| 5.1 a 5.4 | `chapter5_phase_diagrams/phase_diagram.py` | `chapter5_phase_diagrams/figures.py diagram` |
+| 5.5 | `chapter5_phase_diagrams/lazy_line.py` | `figures.py lazy` |
+| 5.6, 5.7 | `phase_diagram.py` en un punto y `lazy_line.py` | `figures.py cka` |
+| 7.1 | `chapter7_short_times/psi_theory.py` y `measure_network.py` | `chapter7_short_times/figures.py psi` y `c1` |
+| 7.2 | ídem | `figures.py independence` |
+| 7.3 | ídem | `figures.py validity` |
+| 7.4 | ídem | `figures.py spectrum` |
+| 7.5 | ídem | `figures.py cka` |
+| 7.6 | `psi_theory.py`, `measure_network.py` y `alpha_beta.py` | `figures.py beta` y `activation` |
+| C.1 a C.3 | `chapter4_dmft_vs_networks/compare.py`, MNIST | `chapter4_dmft_vs_networks/figures.py figure1` |
+| D.1 a D.5 | `chapter5_phase_diagrams/phase_diagram.py`, `N = 256` y `1024` | `chapter5_phase_diagrams/figures.py diagram` |
+| E.1, E.2 | `psi_theory.py` y `measure_network.py`, MNIST | `chapter7_short_times/figures.py psi`, `c1` e `independence` con `--suffix _mnist` |
+| E.3, E.4 | `alpha_beta.py` | `figures.py samples` y `n_images` |
+
+Con los resultados de las corridas de la tesis, los scripts de figuras dan las
+figuras de la tesis idénticas píxel por píxel.

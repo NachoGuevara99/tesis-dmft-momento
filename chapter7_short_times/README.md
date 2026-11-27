@@ -20,9 +20,14 @@ promediado sobre las inicializaciones (Cap. 6).
 Escribe `results.npz` (`terms` con forma `(semillas, 5, n, n)`, `psi`, los
 autovalores del promedio y los datos) y `parameters.json`.
 
+Las corridas de la tesis, con 1024 inicializaciones (512 en las de `beta` de
+`alpha_beta.py`):
+
 ```bash
-python chapter7_short_times/psi_theory.py --dataset cifar10 --n 10 --N 1000 --depth 3 \
-    --nonlin tanh --beta 0.8 --seeds 512 --out results/psi/cifar10
+for d in cifar10 mnist; do
+  python chapter7_short_times/psi_theory.py --dataset $d --n 10 --N 1000 --depth 3 \
+      --nonlin tanh --beta 0.8 --seeds 1024 --out results/psi/$d
+done
 ```
 
 ## measure_network.py
@@ -44,11 +49,17 @@ antitética.
 Escribe `results.npz` (`dPhi_c<i>_tau<j>` con forma `(semillas, 4, instantes, n, n)`,
 `Phi0_*`, `dt_check_*`, `t_tau<j>`) y `parameters.json`.
 
+Cada corrida de la tesis es un punto `(gamma, N, tau, c)` con 64 semillas; por
+ejemplo, la primera del punto `gamma = 1e-3`, `N = 1000`, `tau = 1`, `c = 0.01`:
+
 ```bash
-python chapter7_short_times/measure_network.py --dataset cifar10 --n 10 --N 4000 --depth 3 \
-    --nonlin tanh --beta 0.8 --cs 1 --taus 1 --gamma 1e-3 --eta 1e-6 --seeds 64 \
-    --t_max_tau 0.5 --out results/short_times/cifar10_N4000
+python chapter7_short_times/measure_network.py --dataset cifar10 --n 10 --N 1000 --depth 3 \
+    --nonlin tanh --beta 0.8 --cs 0.01 --taus 1 --gamma 1e-3 --eta 1e-6 --seeds 64 --seed0 0 \
+    --out results/short_times/cifar10/g0.001/N1000/tau1_c0.01/run_00
 ```
+
+Con `gamma = 1` se usa `--eta 1`. La grilla completa y la organización de las
+carpetas están en la sección de `figures.py`.
 
 Los dos scripts aceptan `--data_dir` si los archivos del conjunto de datos no están
 en `data/`.

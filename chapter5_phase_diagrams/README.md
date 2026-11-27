@@ -79,7 +79,7 @@ Figuras del Cap. 5 y del Ap. D. Lee las salidas de `phase_diagram.py` y de
 
 | subcomanda | figura | archivos |
 |---|---|---|
-| `diagram` | 5.1 a 5.4, D.1 a D.4 | un diagrama por llamada, con el nombre de `--name` |
+| `diagram` | 5.1 a 5.4, D.1 a D.5 | un diagrama por llamada, con el nombre de `--name` |
 | `lazy` | 5.5 | `cap5_accuracy_N<N>`, `cap5_pico_vs_c` |
 | `cka` | 5.6, 5.7 | `cka_rico_perezoso`, `cka_tau`, `cka_c_<rico/perezoso>_N<N>` |
 

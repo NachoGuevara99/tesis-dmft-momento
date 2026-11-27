@@ -148,7 +148,7 @@ def diagram_panel(gammas, etas, acc, path):
 
 
 def diagram(cases, N, path):
-    """Figs. 5.1 to 5.4 and D.1 to D.4: one diagram, joining several runs if given.
+    """Figs. 5.1 to 5.4 and D.1 to D.5: one diagram, joining several runs if given.
 
     Args:
         cases: output folders of phase_diagram.py for the same (tau, c); more than one are
@@ -343,7 +343,7 @@ def cka_figures(rich, lazy, rich_large_tau, lazy_large_tau, rich_c, line, out):
 def get_args():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='figure', required=True)
-    s = sub.add_parser('diagram', help='Figs. 5.1 to 5.4 and D.1 to D.4, one diagram per call')
+    s = sub.add_parser('diagram', help='Figs. 5.1 to 5.4 and D.1 to D.5, one diagram per call')
     s.add_argument('--cases', nargs='+', required=True, help='output folders of phase_diagram.py; '
                    'several are joined into one grid')
     s.add_argument('--N', type=int, required=True)
