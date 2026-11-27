@@ -70,3 +70,89 @@ for N in 64 1024; do
   done
 done
 ```
+
+## figures.py
+
+Figuras del Cap. 5 y del Ap. D. Lee las salidas de `phase_diagram.py` y de
+`lazy_line.py` y escribe cada panel en png y pdf en `--out` (por defecto
+`figures/chapter5`).
+
+| subcomanda | figura | archivos |
+|---|---|---|
+| `diagram` | 5.1 a 5.4, D.1 a D.4 | un diagrama por llamada, con el nombre de `--name` |
+| `lazy` | 5.5 | `cap5_accuracy_N<N>`, `cap5_pico_vs_c` |
+| `cka` | 5.6, 5.7 | `cka_rico_perezoso`, `cka_tau`, `cka_c_<rico/perezoso>_N<N>` |
+
+`diagram` junta los pedazos de la grilla de `eta`, y si recibe varias carpetas en
+`--cases` las une en una sola grilla (el diagrama extendido). Como en Atanasov et
+al., para cada `gamma` muestra solo las tres décadas de `eta` por debajo del mayor
+`eta` a partir del cual ninguno diverge; el resto queda en negro.
+
+### Corridas de la tesis
+
+Todas con `--depth 3 --batch_size 128 --seed 0 --probe_size 200 --scheme midpoint
+--dt 0.1`. Los diagramas usan la grilla `--eta_exp -10 10 41 --gamma_exp -5 5 21`,
+`--T_steps 5000` y tres pedazos, y se guardan en
+`results/diagrams/<raíz>/tau<tau>_c<c>/N<N>`:
+
+| raíz | `--nonlin` | casos `(tau, c)` | `N` |
+|---|---|---|---|
+| `tanh` | `tanh` | (0, 0), (1, 0), (2, 0), (5, 0), (1, 0.001), (1, 1), (1, 5) | 64, 256, 1024 |
+| `relu` | `relu` | (0, 0) | 64, 256, 1024 |
+| `tanh_extA` | `tanh` | (0, 0), con `--eta_exp 10.5 20 20 --gamma_exp 4.5 5 2`, un pedazo | 64, 256, 1024 |
+| `tanh_extB` | `tanh` | (0, 0), con `--eta_exp 5 22 35 --gamma_exp 5.5 10 10`, dos pedazos | 64, 256, 1024 |
+
+```bash
+D=results/diagrams
+for N in 64 256 1024; do
+  for k in 0 1 2; do
+    python chapter5_phase_diagrams/phase_diagram.py --N $N --nonlin tanh --c 1 --tau 1 --dt 0.1 \
+        --eta_exp -10 10 41 --gamma_exp -5 5 21 --T_steps 5000 --chunk $k --n_chunks 3 \
+        --out $D/tanh/tau1_c1/N$N
+  done
+done
+```
+
+Las curvas del CKA son corridas de un solo punto, en el rico (`--eta_exp 0 0 1
+--gamma_exp 0 0 1`) y en el perezoso (`--eta_exp -6 -6 1 --gamma_exp -3 -3 1`),
+con `N` = 64 y 1024, hasta `t = 1e5` (`--T_steps 100000` con `tau = 0`, donde el
+paso es `eta N grad L`, y `--T_steps 1000000` con `tau > 0`), en
+`results/cka/<raíz>/tau<tau>_c<c>/N<N>`:
+
+| raíz | punto | casos `(tau, c)` |
+|---|---|---|
+| `rich` | rico | (0, 0), (1, 0), (2, 0), (5, 0) |
+| `lazy` | perezoso | (0, 0), (1, 0), (2, 0), (5, 0) |
+| `rich_large_tau` | rico | (10, 0), (100, 0), (1000, 0) |
+| `lazy_large_tau` | perezoso | (10, 0), (100, 0), (1000, 0) |
+| `rich_c` | rico | (1, 0.001), (1, 1), (1, 10) |
+
+El punto perezoso con momento inicial sale de las corridas de `lazy_line.py`.
+
+### Figuras
+
+```bash
+D=results/diagrams
+for caso in tau0_c0 tau1_c0 tau2_c0 tau5_c0 tau1_c0.001 tau1_c1 tau1_c5; do
+  for N in 64 256 1024; do
+    python chapter5_phase_diagrams/figures.py diagram --cases $D/tanh/$caso --N $N \
+        --name diag_${caso/./p}_N$N
+  done
+done
+for act in tanh relu; do
+  for N in 64 256 1024; do
+    python chapter5_phase_diagrams/figures.py diagram --cases $D/$act/tau0_c0 --N $N \
+        --name ${act}_tau0_c0_N${N}_grande
+  done
+done
+python chapter5_phase_diagrams/figures.py diagram --cases $D/tanh/tau0_c0 $D/tanh_extA/tau0_c0 \
+    $D/tanh_extB/tau0_c0 --N 64 --name tanh_tau0_c0_N64_extendido_grande
+python chapter5_phase_diagrams/figures.py lazy --root results/lazy_line
+C=results/cka
+python chapter5_phase_diagrams/figures.py cka --rich $C/rich --lazy $C/lazy \
+    --rich_large_tau $C/rich_large_tau --lazy_large_tau $C/lazy_large_tau --rich_c $C/rich_c \
+    --line results/lazy_line
+```
+
+Con los resultados de las corridas de la tesis, estos comandos dan los 38 paneles
+de la tesis idénticos píxel por píxel.
