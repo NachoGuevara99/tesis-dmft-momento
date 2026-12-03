@@ -40,8 +40,24 @@ tesis.
 
 | Entorno | Para qué se usa | Archivo |
 |---|---|---|
-| JAX | solver de la DMFT, simulación de redes, tiempos cortos | `environments/jax.yml` |
-| PyTorch | diagramas de fase (SGD con momento por lotes) | `environments/pytorch.yml` |
+| `tesis-jax` | solver de la DMFT, simulación de redes, tiempos cortos (GPU) | `environments/jax.yml` |
+| `tesis-pytorch` | diagramas de fase y barrido sobre la recta (GPU) | `environments/pytorch.yml` |
+| `tesis-figures` | posprocesado y figuras (cualquier máquina) | `environments/figures.yml` |
+
+Las versiones son las de las corridas de la tesis: Python 3.9, JAX 0.4.30 con CUDA
+12, NumPy 2.0.2 y SciPy 1.13.1 para `tesis-jax`; Python 3.12, PyTorch 2.6.0 con
+CUDA 11.8 y NumPy 1.26.4 para `tesis-pytorch`; y Python 3.12, NumPy 1.26.4, SciPy
+1.13.1 y Matplotlib 3.9.2 para `tesis-figures`. La igualdad píxel por píxel de las
+figuras depende de la versión de Matplotlib.
+
+```bash
+conda env create -f environments/jax.yml
+conda env create -f environments/pytorch.yml
+conda env create -f environments/figures.yml
+```
+
+Los scripts se corren desde la raíz del repositorio, por ejemplo
+`python chapter4_dmft_vs_networks/compare.py ...`.
 
 ## Organización
 

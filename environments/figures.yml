@@ -1,0 +1,8 @@
+name: tesis-figures
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=1.26.4
+  - scipy=1.13.1
+  - matplotlib=3.9.2
